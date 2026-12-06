@@ -46,8 +46,6 @@ A free, all-in-one productivity workspace. Tasks, focus timers, notes, calendar,
 ### PC
 A packaged desktop application for Windows is coming soon.
 
-In the meantime, open `vortex-core.html` in any modern browser.
-
 ### Mobile
 We are working on a mobile version. Stay tuned.
 

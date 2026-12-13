@@ -54,5 +54,8 @@
       "createDesktopShortcut": true,
       "shortcutName": "Vortex Core"
     }
+  },
+  "dependencies": {
+    "@capacitor/ios": "^9.2.0"
   }
 }

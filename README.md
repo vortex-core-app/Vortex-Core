@@ -85,6 +85,22 @@ Output: `android/app/build/outputs/apk/debug/app-debug.apk`. Copy it to the phon
 
 The script needs JDK 21 and the Android SDK. It uses the copies in `.tools/` when they are there. That APK is a debug build. A Play Store upload needs a signed release build and your own signing key.
 
+### iPhone app
+
+The iPhone app uses the same files too. You cannot build it on Windows. It needs a Mac with Xcode 16 or newer, because Apple ships the build tools only for macOS.
+
+On the Mac:
+
+```
+npm install
+npx cap sync ios
+npx cap open ios
+```
+
+Then press Run in Xcode. A free Apple ID works for a phone you own, but the app stops after 7 days. The App Store needs the paid Apple Developer program.
+
+No Mac? A cloud builder that runs macOS can build the same project. Examples: Codemagic or GitHub Actions. You still need an Apple Developer account to sign it.
+
 ### Data in the apps
 
 Each version keeps its own data. The browser, the Windows app and the Android app do not share it. To move your data, open **Settings, Export .json** in one, then **Import** in the other.

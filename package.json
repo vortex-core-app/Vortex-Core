@@ -1,0 +1,58 @@
+{
+  "name": "vortex-core",
+  "productName": "Vortex Core",
+  "version": "1.2.1",
+  "description": "A free, all-in-one productivity workspace. Tasks, focus timers, notes, calendar, habits, savings goals, music, and more. Works offline.",
+  "main": "main.js",
+  "type": "commonjs",
+  "author": "vortex-core-app",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "smoke": "electron . --smoke",
+    "dist:win": "electron-builder --win nsis portable",
+    "sync:web": "node scripts/sync-web.mjs",
+    "android:sync": "node scripts/sync-web.mjs && cap sync android",
+    "android:apk": "node scripts/sync-web.mjs && cap sync android && cd android && gradlew.bat assembleDebug",
+    "build:icon": "node -e \"require('sharp')('icon.svg').resize(1024,1024).png().toFile('icon.png').then(i=>console.log('icon.png',i.width+'x'+i.height))\""
+  },
+  "devDependencies": {
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/cli": "^9.2.0",
+    "@capacitor/core": "^9.2.0",
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0",
+    "sharp": "^0.35.6"
+  },
+  "build": {
+    "appId": "app.vortexcore.desktop",
+    "productName": "Vortex Core",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "index.html",
+      "style.css",
+      "app.js",
+      "manifest.json",
+      "sw.js",
+      "icon.svg",
+      "icon.png",
+      "main.js"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "icon": "icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "Vortex Core"
+    }
+  }
+}

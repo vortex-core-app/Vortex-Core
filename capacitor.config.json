@@ -1,0 +1,8 @@
+{
+  "appId": "app.vortexcore.mobile",
+  "appName": "Vortex Core",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}

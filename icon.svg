@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Vortex Core">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff6a00"/>
+      <stop offset="1" stop-color="#ffb066"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="104" fill="#0a0705"/>
+  <rect x="26" y="26" width="460" height="460" rx="82" fill="none" stroke="#2a2018" stroke-width="6"/>
+  <path d="M104 128h76l76 160 76-160h76L256 416z" fill="url(#g)"/>
+</svg>

@@ -7,6 +7,7 @@ A free, all-in-one productivity workspace. Tasks, focus timers, notes, calendar,
 ## Features
 
 **Plan**
+
 - **Tasks** with list, Kanban board, and day-plan timeline views
 - Priorities, repeating tasks, subtasks with progress bars, and one-click templates
 - Natural-language input: `Submit lab tomorrow at 4pm #school !high`
@@ -15,26 +16,31 @@ A free, all-in-one productivity workspace. Tasks, focus timers, notes, calendar,
 - **Journal** with morning and evening prompts
 
 **Focus**
+
 - Study + break cycles (Pomodoro 25/5), countdown, stopwatch, and Flowtime
 - Automatic long breaks, a sound and notification at each phase end
 - Optional webhook that fires when a timer starts
 - **Ambient mixer**: layer rain, wind, fire, ocean, and white noise
 
 **Think**
+
 - **Notes** with version history and export to Markdown
 - **Flashcards** generated from your notes (`term :: definition`) with spaced repetition
 - **Whiteboard** with pen, eraser, and PNG export
 - **Links** saver with tags and YouTube thumbnails
 
 **Track**
+
 - **Habits** with streaks and a 12-week heatmap
 - **Savings** goals with progress bars
 - **Stats**: weekly focus chart and task completion rate
 
 **Media**
+
 - Spotify and YouTube players built in, plus buttons to open the full sites
 
 **Everything else**
+
 - Search across pages, tasks, links, events, and notes
 - Onboarding quiz that builds a starter workspace
 - Importers for `.md`, `.csv`, `.txt`, and Trello `.json`
@@ -43,11 +49,45 @@ A free, all-in-one productivity workspace. Tasks, focus timers, notes, calendar,
 
 ## Install
 
-### PC
-A packaged desktop application for Windows is coming soon.
+### Web
 
-### Mobile
-We are working on a mobile version. Stay tuned.
+The app is plain files, so any static server works.
+
+```
+python -m http.server 8000
+```
+
+Then open <http://127.0.0.1:8000>. Do not open `index.html` as a `file://` link: the service worker and the embeds need `http`.
+
+### Windows app
+
+The desktop app is a standalone program. It needs no browser and no other install.
+
+```
+npm install
+npm run dist:win
+```
+
+Output in `release/`:
+
+- `Vortex Core Setup 1.2.1.exe` - installer, makes a Start menu and desktop shortcut
+- `Vortex Core 1.2.1.exe` - portable, one file, no install
+
+### Android app
+
+The phone app uses the same files, packed by Capacitor.
+
+```
+bash scripts/build-android.sh
+```
+
+Output: `android/app/build/outputs/apk/debug/app-debug.apk`. Copy it to the phone and open it. Android will ask you to allow installs from this source.
+
+The script needs JDK 21 and the Android SDK. It uses the copies in `.tools/` when they are there. That APK is a debug build. A Play Store upload needs a signed release build and your own signing key.
+
+### Data in the apps
+
+Each version keeps its own data. The browser, the Windows app and the Android app do not share it. To move your data, open **Settings, Export .json** in one, then **Import** in the other.
 
 ## Your data
 
@@ -57,8 +97,9 @@ We are working on a mobile version. Stay tuned.
 
 ## Built with
 
-- A single HTML file: plain HTML, CSS, and JavaScript with no frameworks or build step
+- Plain HTML, CSS and JavaScript with no frameworks: `index.html`, `style.css` and `app.js`
 - Browser local storage for data, the Web Audio API for ambient sound
+- Electron for the Windows app, Capacitor for the Android app
 
 ## Known limits
 
@@ -68,14 +109,14 @@ We are working on a mobile version. Stay tuned.
 
 ## Roadmap
 
-- [ ] Packaged Windows desktop application
-- [ ] Mobile version
-- [ ] Encrypted notes vault
-- [ ] Drag-and-drop home screen layout
-- [ ] PDF annotator
-- [ ] Optional free cloud sync
-- [ ] Vim keybindings
+- Packaged Windows desktop application
+- Mobile version
+- Encrypted notes vault
+- Drag-and-drop home screen layout
+- PDF annotator
+- Optional free cloud sync
+- Vim keybindings
 
 ## License
 
-MIT. Add a `LICENSE` file to your repo if you want this to apply.
+MIT. See `LICENSE`.

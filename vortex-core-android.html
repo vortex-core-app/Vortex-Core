@@ -1561,7 +1561,9 @@ const H={};let cur='home';
 $('nav').innerHTML=pages.map(p=>`<button class="nav" data-p="${p[0]}"><i aria-hidden="true">${p[1]}</i>${p[2]}</button>`).join('');
 $('main').innerHTML=pages.map(p=>`<section class="v" id="v-${p[0]}"></section>`).join('');
 $('nav').onclick=e=>{const b=e.target.closest('.nav');if(b)go(b.dataset.p)};
-function go(p){cur=p;document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('on',n.dataset.p===p));document.querySelectorAll('.v').forEach(v=>v.classList.toggle('on',v.id==='v-'+p));if(H[p])H[p]()}
+function go(p){cur=p;document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('on',n.dataset.p===p));document.querySelectorAll('.v').forEach(v=>v.classList.toggle('on',v.id==='v-'+p));if(H[p])H[p]();desk()}
+let lastDesk='';function desk(){if(!window.vortexDesk)return;const t=pages.find(x=>x[0]===cur),d={page:t?t[2]:'Vortex Core',tasks:S.tasks.filter(x=>!x.d).length},s=JSON.stringify(d);if(s!==lastDesk){lastDesk=s;try{window.vortexDesk.set(d)}catch(e){}}}
+setInterval(desk,20000);
 setTimeout(()=>document.body.classList.add('r'),3300);
 const hello=()=>{const h=new Date().getHours();return(h<12?'Good morning':h<18?'Good afternoon':'Good evening')+(S.name?', '+S.name:'')};
 function list(items,fn){return items.length?'<ul>'+items.map(fn).join('')+'</ul>':'<div class="e">Nothing here yet.</div>'}

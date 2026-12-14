@@ -70,8 +70,19 @@ npm run dist:win
 
 Output in `release/`:
 
-- `Vortex Core Setup 1.2.1.exe` - installer, makes a Start menu and desktop shortcut
-- `Vortex Core 1.2.1.exe` - portable, one file, no install
+- `Vortex Core Setup 1.2.2.exe` - installer, makes a Start menu and desktop shortcut
+- `Vortex Core 1.2.2.exe` - portable, one file, no install
+
+#### Discord status (Windows app only)
+
+While the app is open, Discord can show the page you are on and how many tasks are open. The phone and web versions do not send this.
+
+1. Open <https://discord.com/developers/applications> and click **New Application**.
+2. Name it `Vortex Core` and copy its **Application ID**.
+3. Paste the ID into `discord-rpc.json`, in the `clientId` field.
+4. Start Vortex Core again. The status appears in your Discord profile.
+
+To show a picture, upload an image in **Rich Presence > Art Assets**, then put its name in `largeImageKey`. The status needs the Discord desktop app to be open. Nothing is sent anywhere else, and there is no login.
 
 ### Android app
 

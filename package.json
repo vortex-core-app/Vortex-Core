@@ -1,7 +1,7 @@
 {
   "name": "vortex-core",
   "productName": "Vortex Core",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "description": "A free, all-in-one productivity workspace. Tasks, focus timers, notes, calendar, habits, savings goals, music, and more. Works offline.",
   "main": "main.js",
   "type": "commonjs",
@@ -38,7 +38,9 @@
       "sw.js",
       "icon.svg",
       "icon.png",
-      "main.js"
+      "main.js",
+      "preload.js",
+      "discord-rpc.json"
     ],
     "win": {
       "target": [
@@ -56,6 +58,7 @@
     }
   },
   "dependencies": {
-    "@capacitor/ios": "^9.2.0"
+    "@capacitor/ios": "^9.2.0",
+    "@xhayper/discord-rpc": "^1.5.1"
   }
 }

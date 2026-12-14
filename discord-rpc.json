@@ -1,0 +1,6 @@
+{
+  "_help": "Discord status for the Windows app only. Make an app at https://discord.com/developers/applications, name it Vortex Core, copy its Application ID into clientId, then start Vortex Core again. Leave clientId empty to turn the status off.",
+  "clientId": "",
+  "largeImageKey": "",
+  "largeImageText": "Vortex Core"
+}
